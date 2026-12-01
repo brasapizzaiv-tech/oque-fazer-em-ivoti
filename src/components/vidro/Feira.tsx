@@ -57,7 +57,10 @@ export function SeloDaFeira({ tema }: { tema: Tema }) {
 
   return (
     <span
-      className="inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5"
+      // "self-start" porque no computador o selo é filho direto de uma
+      // coluna flexível, que o esticava de ponta a ponta da capa: virava
+      // uma faixa verde de um metro em vez de um selo.
+      className="inline-flex items-center gap-2.5 self-start rounded-full py-1.5 pr-4 pl-1.5"
       style={{
         backgroundColor:
           "rgb(var(--vidro-azul-rgb) / calc(var(--vidro-azul-alfa) + 0.1))",
