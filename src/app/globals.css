@@ -462,3 +462,90 @@ h4 {
     font-size: 16px;
   }
 }
+
+/* ==================================================================== */
+/* NATAL:INICIO — os enfeites do Natal no Coração                        */
+/* ==================================================================== */
+/* Pedido do Rafael em 01/12/2026: o tema só trocava a cor do site, e
+   Natal sem pisca-pisca não parece Natal.
+
+   Tudo aqui depende de [data-feira^="natal"], o atributo que a roupa da
+   feira põe em volta do site (components/vidro/Feira.tsx). Liga e desliga
+   sozinho com o tema: não há nada para lembrar de tirar em janeiro, e o
+   Natal do ano que vem já nasce enfeitado.
+
+   Os desenhos vão embutidos como SVG, para não haver um arquivo de imagem
+   a mais para carregar. Este trecho é gerado por
+   scripts/gerar-enfeites-de-natal.mjs: para mexer no desenho, mexa lá e
+   rode de novo, em vez de editar aqui. */
+
+/* ---- o pisca-pisca ---- */
+/* Três camadas do mesmo fio: as lâmpadas apagadas, e as acesas em dois
+   grupos que se revezam. É um revezamento de opacidade e nada mais: não
+   mexe no tamanho de coisa alguma, então não empurra a página nem pesa
+   no celular. */
+.pisca-pisca {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 55;
+  height: 24px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2224%22 viewBox=%220 0 120 24%22%3E%3Cpath d=%22M0 2.5 Q30 13.5 60 2.5 Q90 13.5 120 2.5%22 fill=%22none%22 stroke=%22%231B3A24%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%3Crect x=%2212.8%22 y=%226.4%22 width=%224.4%22 height=%223.4%22 rx=%221%22 fill=%22%231B3A24%22/%3E%3Cellipse cx=%2215%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%23E03028%22 opacity=%220.5%22/%3E%3Crect x=%2242.8%22 y=%226.4%22 width=%224.4%22 height=%223.4%22 rx=%221%22 fill=%22%231B3A24%22/%3E%3Cellipse cx=%2245%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%23F2B33D%22 opacity=%220.5%22/%3E%3Crect x=%2272.8%22 y=%226.4%22 width=%224.4%22 height=%223.4%22 rx=%221%22 fill=%22%231B3A24%22/%3E%3Cellipse cx=%2275%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%232F9E57%22 opacity=%220.5%22/%3E%3Crect x=%22102.8%22 y=%226.4%22 width=%224.4%22 height=%223.4%22 rx=%221%22 fill=%22%231B3A24%22/%3E%3Cellipse cx=%22105%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%233D8FD9%22 opacity=%220.5%22/%3E%3C/svg%3E") repeat-x center top;
+}
+.pisca-pisca::before,
+.pisca-pisca::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  animation: pisca-pisca 1.5s ease-in-out infinite alternate;
+}
+.pisca-pisca::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2224%22 viewBox=%220 0 120 24%22%3E%3Cdefs%3E%3CradialGradient id=%22h0%22%3E%3Cstop offset=%220%22 stop-color=%22%23FF8A7A%22 stop-opacity=%220.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FF8A7A%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2215%22 cy=%2214.2%22 r=%229.5%22 fill=%22url(%23h0)%22/%3E%3Cellipse cx=%2215%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%23E03028%22/%3E%3Cellipse cx=%2214%22 cy=%2212.6%22 rx=%221.4%22 ry=%222%22 fill=%22%23FF8A7A%22 opacity=%220.9%22/%3E%3Cdefs%3E%3CradialGradient id=%22h1%22%3E%3Cstop offset=%220%22 stop-color=%22%238EE3A8%22 stop-opacity=%220.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%238EE3A8%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2275%22 cy=%2214.2%22 r=%229.5%22 fill=%22url(%23h1)%22/%3E%3Cellipse cx=%2275%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%232F9E57%22/%3E%3Cellipse cx=%2274%22 cy=%2212.6%22 rx=%221.4%22 ry=%222%22 fill=%22%238EE3A8%22 opacity=%220.9%22/%3E%3C/svg%3E") repeat-x center top;
+}
+.pisca-pisca::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2224%22 viewBox=%220 0 120 24%22%3E%3Cdefs%3E%3CradialGradient id=%22h0%22%3E%3Cstop offset=%220%22 stop-color=%22%23FFE49A%22 stop-opacity=%220.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23FFE49A%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2245%22 cy=%2214.2%22 r=%229.5%22 fill=%22url(%23h0)%22/%3E%3Cellipse cx=%2245%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%23F2B33D%22/%3E%3Cellipse cx=%2244%22 cy=%2212.6%22 rx=%221.4%22 ry=%222%22 fill=%22%23FFE49A%22 opacity=%220.9%22/%3E%3Cdefs%3E%3CradialGradient id=%22h1%22%3E%3Cstop offset=%220%22 stop-color=%22%23A9D6FF%22 stop-opacity=%220.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23A9D6FF%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%22105%22 cy=%2214.2%22 r=%229.5%22 fill=%22url(%23h1)%22/%3E%3Cellipse cx=%22105%22 cy=%2214.2%22 rx=%223.8%22 ry=%225%22 fill=%22%233D8FD9%22/%3E%3Cellipse cx=%22104%22 cy=%2212.6%22 rx=%221.4%22 ry=%222%22 fill=%22%23A9D6FF%22 opacity=%220.9%22/%3E%3C/svg%3E") repeat-x center top;
+  /* meia volta de atraso: quando um grupo apaga, o outro acende */
+  animation-delay: -1.5s;
+}
+@keyframes pisca-pisca {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    opacity: 0.08;
+  }
+}
+/* No computador o cabeçalho é fixo: o fio fica preso junto com ele, em
+   vez de ir embora na rolagem e deixar o cabeçalho pelado. */
+@media (min-width: 1024px) {
+  .pisca-pisca {
+    position: fixed;
+  }
+}
+/* Quem pediu menos movimento ao aparelho vê o fio todo aceso, parado. */
+@media (prefers-reduced-motion: reduce) {
+  .pisca-pisca::before,
+  .pisca-pisca::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---- o gorro no logo do site ---- */
+[data-feira^="natal"] .simbolo-do-site {
+  position: relative;
+}
+[data-feira^="natal"] .simbolo-do-site::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  right: -9px;
+  width: 27px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 40%22%3E %3Cpath d=%22M7 29 Q9 7 27 6 Q40 6 43 25 Q39 19 33 22 Q20 20 7 29 Z%22 fill=%22%23E03028%22/%3E %3Cpath d=%22M27 6 Q40 6 43 25 Q39 19 35 21 Q36 11 27 6 Z%22 fill=%22%23B8241F%22/%3E %3Crect x=%223%22 y=%2225%22 width=%2233%22 height=%229.5%22 rx=%224.75%22 fill=%22%23FFFFFF%22 stroke=%22%23D9D2C4%22 stroke-width=%220.8%22 transform=%22rotate(-6 19 30)%22/%3E %3Ccircle cx=%2243%22 cy=%2227%22 r=%225%22 fill=%22%23FFFFFF%22 stroke=%22%23D9D2C4%22 stroke-width=%220.8%22/%3E %3C/svg%3E") no-repeat center / contain;
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+/* NATAL:FIM */

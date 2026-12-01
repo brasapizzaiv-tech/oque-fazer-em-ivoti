@@ -329,7 +329,8 @@ export function Logo({
   return (
     <span className="flex items-center gap-2 min-[360px]:gap-2.5">
       <span
-        className={`flex shrink-0 items-center justify-center ${
+        // "simbolo-do-site" é o gancho do gorro de Natal (globals.css).
+        className={`simbolo-do-site flex shrink-0 items-center justify-center ${
           sobreFoto ? "rounded-[10px] p-[3px]" : ""
         }`}
         style={

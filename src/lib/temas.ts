@@ -131,6 +131,23 @@ export async function temaPorSlug(
 }
 
 /* ------------------------------------------------------------------ */
+/* Enfeite                                                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * O enfeite que acompanha o tema, além da cor.
+ *
+ * Por enquanto só o Natal tem: pisca-pisca, gorro no logo e Papai Noel.
+ * Sai do endereço do tema ("natal-no-coracao") e não de uma coluna nova
+ * no banco: o Natal do ano que vem, que reaproveita o mesmo tema, já nasce
+ * enfeitado sem ninguém marcar nada. O CSS faz a mesma pergunta por conta
+ * própria, com [data-feira^="natal"].
+ */
+export function enfeiteDoTema(tema: Pick<Tema, "slug">): "natal" | null {
+  return tema.slug.startsWith("natal") ? "natal" : null;
+}
+
+/* ------------------------------------------------------------------ */
 /* Cor                                                                 */
 /* ------------------------------------------------------------------ */
 

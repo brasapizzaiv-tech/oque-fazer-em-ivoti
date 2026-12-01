@@ -4,12 +4,14 @@ import {
   chamadaDoTema,
   diaDestacado,
   emLinhas,
+  enfeiteDoTema,
   periodoPorExtenso,
   variaveisDoTema,
   type Tema,
 } from "@/lib/temas";
 import { CardAzul, CardVidro, Legenda } from "./pecas";
 import { Petunia } from "./icones";
+import EnfeiteDeNatal from "./EnfeiteDeNatal";
 
 /* ==================================================================== */
 /* A roupagem da feira                                                  */
@@ -40,6 +42,7 @@ export function RoupaDaFeira({
       style={variaveisDoTema(tema) as React.CSSProperties}
       data-feira={tema.slug}
     >
+      {enfeiteDoTema(tema) === "natal" && <EnfeiteDeNatal />}
       {children}
     </div>
   );
@@ -154,6 +157,7 @@ export function BlocoDaFeira({ tema }: { tema: Tema }) {
             <p className="text-[13px] text-white/85">{tema.onde}</p>
           )}
         </div>
+        {enfeiteDoTema(tema) === "natal" && <PapaiNoel />}
       </div>
 
       {programacao.length > 0 && (
@@ -190,6 +194,59 @@ export function BlocoDaFeira({ tema }: { tema: Tema }) {
         )}
       </div>
     </CardAzul>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* O Papai Noel                                                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * O Papai Noel do bloco do Natal, no canto do cabeçalho.
+ *
+ * Desenho próprio, em SVG, e não um recorte do cartaz da prefeitura: a
+ * arte de lá é deles, e a nossa precisa ficar nítida em qualquer tamanho.
+ * É enfeite, então fica fora do leitor de tela.
+ */
+function PapaiNoel() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 64 64"
+      // Menor no celular, para o nome da festa não quebrar em três linhas.
+      className="ml-auto h-[52px] w-[52px] shrink-0 sm:h-16 sm:w-16"
+    >
+      {/* o gorro */}
+      <path
+        d="M15 27 Q18 8 36 8 Q50 9 55 30 Q50 23 45 26 Z"
+        fill="#E03028"
+      />
+      <path d="M36 8 Q50 9 55 30 Q50 23 46 25 Q47 14 36 8 Z" fill="#B8241F" />
+      <circle cx="55" cy="32" r="4.6" fill="#FFFFFF" />
+      {/* o rosto */}
+      <circle cx="32" cy="36" r="14" fill="#F6C9A8" />
+      {/* a barba */}
+      <path
+        d="M15 34 Q13 58 32 61 Q51 58 49 34 Q42 47 32 45 Q22 47 15 34 Z"
+        fill="#FFFFFF"
+      />
+      {/* a aba do gorro */}
+      <rect x="13" y="22" width="38" height="9" rx="4.5" fill="#FFFFFF" />
+      {/* olhos, bochechas e nariz */}
+      <circle cx="26.5" cy="35" r="1.7" fill="#3A2A22" />
+      <circle cx="37.5" cy="35" r="1.7" fill="#3A2A22" />
+      <circle cx="22.5" cy="39.5" r="2.6" fill="#F29C8F" opacity="0.75" />
+      <circle cx="41.5" cy="39.5" r="2.6" fill="#F29C8F" opacity="0.75" />
+      {/* o bigode, em duas metades, e a boca por baixo */}
+      <path d="M29 47 Q32 49.5 35 47" fill="none" stroke="#B4553F" strokeWidth="1.4" strokeLinecap="round" />
+      <path
+        d="M32 42 Q26 38 20.5 43 Q26 47.5 32 43.5 Q38 47.5 43.5 43 Q38 38 32 42 Z"
+        fill="#FFFFFF"
+        stroke="#E4DDD0"
+        strokeWidth="0.6"
+      />
+      <circle cx="32" cy="40" r="2.7" fill="#EFA58A" />
+    </svg>
   );
 }
 
